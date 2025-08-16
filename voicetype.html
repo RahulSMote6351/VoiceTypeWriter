@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: sans-serif;
+      }
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+      }
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 20px;
+      }
+      p {
+        letter-spacing: 2px;
+        word-spacing: 2px;
+        width: auto;
+        border-radius: 8px;
+        background-color: green;
+      }
+      button {
+        display: block;
+        border: none;
+        padding: 20px 40px;
+        background-color: red;
+        border-radius: 10px;
+      }
+      button:active {
+        scale: 0.9;
+      }
+      .container {
+        width: 20%;
+        position: relative;
+      }
+      select {
+        width: 100%;
+        appearance: none;
+        padding: 20px;
+      }
+      .arrow {
+        top: calc(50% - 4px);
+        right: 10px;
+        border-width: 9px 7px 0 7px;
+        border-style: solid;
+        border-color: #7b7b7b transparent transparent transparent;
+        position: absolute;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <select id="mySelect">
+        <option value="en-US">English</option>
+        <option value="mr-IN">Marathi</option>
+        <option value="hi-IN">Hindi</option>
+        <option value="gu-IN">Gujarati</option>
+        <option value="ta-IN">Tamil</option>
+        <option value="te-IN">Telugu</option>
+        <option value="be-IN">Bengali</option>
+        <option value="ml-IN">Malayalam</option>
+        <option value="pa-IN">Panjabi</option>
+        <option value="or-IN">Odia</option>
+        <option value="kn-IN">Kannada</option>
+      </select>
+      <div class="arrow"></div>
+    </div>
+
+    <div class="container2">
+      <button id="btn">speak now</button>
+      <p id="output"></p>
+    </div>
+
+    <script>
+      const btn = document.querySelector("#btn");
+      const p = document.querySelector("#output");
+      let selectElement = document.getElementById("mySelect");
+
+      let btn2 = btn.addEventListener("click", () => {
+        const recognation = new webkitSpeechRecognition();
+        function updateValue() {
+          recognation.lang = selectElement.value;
+        }
+        updateValue();
+
+        recognation.start();
+
+        recognation.onresult = (event) => {
+          console.log(event);
+          p.textContent = event.results[0][0].transcript;
+        };
+      });
+    </script>
+  </body>
+</html>
